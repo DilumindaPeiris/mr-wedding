@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr-wedding-v3';
+const CACHE_NAME = 'mr-wedding-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const ASSETS_TO_CACHE = [
   './assets/images/gallery_portrait.png',
   './assets/images/gallery_engagement.png',
   './assets/images/gallery_rings.png',
+  './assets/images/couple_actual.png',
   './assets/music/bg-romantic.mp3'
 ];
 

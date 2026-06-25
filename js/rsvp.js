@@ -1,7 +1,6 @@
 // RSVP Section Script
 document.addEventListener('DOMContentLoaded', () => {
   initRsvpForm();
-  renderRsvpTable();
 });
 
 /* ==========================================
@@ -11,7 +10,6 @@ function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
   const modal = document.getElementById('rsvp-modal');
   const closeModalBtn = document.getElementById('close-rsvp-modal');
-  const clearBtn = document.getElementById('clear-rsvp-db');
 
   if (!form) return;
 
@@ -33,21 +31,22 @@ function initRsvpForm() {
     }
   });
 
-  // Close Success Modal
+  // Close Success Modal with luxury transition
   if (closeModalBtn && modal) {
     closeModalBtn.addEventListener('click', () => {
-      modal.classList.add('hidden');
-      renderRsvpTable();
-    });
-  }
-
-  // Clear Database
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      if (confirm('Are you sure you want to clear all submitted RSVPs?')) {
-        localStorage.removeItem('rsvps');
-        renderRsvpTable();
-      }
+      const modalContent = modal.querySelector('.glass-panel');
+      
+      gsap.to(modalContent, {
+        scale: 0.88,
+        opacity: 0,
+        y: 25,
+        duration: 0.4,
+        ease: 'power2.in',
+        onComplete: () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
     });
   }
 }
@@ -60,7 +59,7 @@ function validateForm(form) {
 
   // Name
   const name = document.getElementById('name');
-  if (!name.value.trim()) {
+  if (name && !name.value.trim()) {
     showError(name, 'Please enter your full name.');
     isValid = false;
   }
@@ -68,47 +67,52 @@ function validateForm(form) {
   // Email
   const email = document.getElementById('email');
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email.value.trim()) {
-    showError(email, 'Please enter your email address.');
-    isValid = false;
-  } else if (!emailRegex.test(email.value.trim())) {
-    showError(email, 'Please enter a valid email address.');
-    isValid = false;
+  if (email) {
+    if (!email.value.trim()) {
+      showError(email, 'Please enter your email address.');
+      isValid = false;
+    } else if (!emailRegex.test(email.value.trim())) {
+      showError(email, 'Please enter a valid email address.');
+      isValid = false;
+    }
   }
 
   // Phone
   const phone = document.getElementById('phone');
-  // Sri Lankan & international standard phone pattern: e.g. +94771234567, 0771234567, etc.
   const phoneRegex = /^(?:\+?\d{1,3})?[-. (]*([0-9]{3})[-. )]*([0-9]{3})[-. ]*([0-9]{4})$|^\d{9,14}$/;
-  if (!phone.value.trim()) {
-    showError(phone, 'Please enter your contact number.');
-    isValid = false;
-  } else if (!phoneRegex.test(phone.value.trim().replace(/[\s\-\(\)]/g, ''))) {
-    showError(phone, 'Please enter a valid phone number (at least 9 digits).');
-    isValid = false;
+  if (phone) {
+    if (!phone.value.trim()) {
+      showError(phone, 'Please enter your contact number.');
+      isValid = false;
+    } else if (!phoneRegex.test(phone.value.trim().replace(/[\s\-\(\)]/g, ''))) {
+      showError(phone, 'Please enter a valid phone number (at least 9 digits).');
+      isValid = false;
+    }
   }
 
   // Guests count
   const guests = document.getElementById('guests');
-  if (!guests.value) {
+  if (guests && !guests.value) {
     showError(guests, 'Please select the number of guests.');
     isValid = false;
   }
 
   // Attendance Radio buttons
   const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
-  const isChecked = Array.from(attendanceRadios).some(r => r.checked);
-  const radioContainer = attendanceRadios[0].closest('.flex-col');
-  const radioError = radioContainer.querySelector('.error-msg');
-  
-  if (!isChecked) {
-    if (radioError) {
-      radioError.classList.remove('hidden');
-    }
-    isValid = false;
-  } else {
-    if (radioError) {
-      radioError.classList.add('hidden');
+  if (attendanceRadios.length > 0) {
+    const isChecked = Array.from(attendanceRadios).some(r => r.checked);
+    const radioContainer = attendanceRadios[0].closest('.flex-col');
+    const radioError = radioContainer ? radioContainer.querySelector('.error-msg') : null;
+    
+    if (!isChecked) {
+      if (radioError) {
+        radioError.classList.remove('hidden');
+      }
+      isValid = false;
+    } else {
+      if (radioError) {
+        radioError.classList.add('hidden');
+      }
     }
   }
 
@@ -116,7 +120,7 @@ function validateForm(form) {
 }
 
 function showError(input, message) {
-  const container = input.closest('.flex-col');
+  const container = input.closest('.luxury-input-group') || input.closest('.flex-col');
   if (!container) return;
 
   input.classList.remove('border-gold/30');
@@ -130,7 +134,7 @@ function showError(input, message) {
 }
 
 function clearError(input) {
-  const container = input.closest('.flex-col');
+  const container = input.closest('.luxury-input-group') || input.closest('.flex-col');
   if (!container) return;
 
   input.classList.add('border-gold/30');
@@ -143,16 +147,17 @@ function clearError(input) {
 }
 
 /* ==========================================
-   MOCK RESPONSES STORAGE
+   RSVP MOCK STORAGE
    ========================================== */
 function saveRsvpResponse(form) {
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const guests = document.getElementById('guests').value;
-  const attendance = form.querySelector('input[name="attendance"]:checked').value;
-  const dietary = document.getElementById('dietary').value.trim();
-  const message = document.getElementById('message').value.trim();
+  const name = document.getElementById('name') ? document.getElementById('name').value.trim() : '';
+  const phone = document.getElementById('phone') ? document.getElementById('phone').value.trim() : '';
+  const email = document.getElementById('email') ? document.getElementById('email').value.trim() : '';
+  const guests = document.getElementById('guests') ? document.getElementById('guests').value : '1';
+  const attendanceVal = form.querySelector('input[name="attendance"]:checked');
+  const attendance = attendanceVal ? attendanceVal.value : 'attending';
+  const dietary = document.getElementById('dietary') ? document.getElementById('dietary').value.trim() : '';
+  const message = document.getElementById('message') ? document.getElementById('message').value.trim() : '';
 
   const newRsvp = {
     name,
@@ -165,43 +170,45 @@ function saveRsvpResponse(form) {
     date: new Date().toLocaleDateString()
   };
 
-  // Retrieve existing responses
   let rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
   rsvps.push(newRsvp);
-  
-  // Save back
   localStorage.setItem('rsvps', JSON.stringify(rsvps));
 }
 
 /* ==========================================
-   CONFETTI & MODAL EFFECTS
+   CONFETTI & MODAL POP ANIMATIONS
    ========================================== */
 function triggerSuccessEffects() {
-  // Show thank you modal
   const modal = document.getElementById('rsvp-modal');
   if (modal) {
     modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    const modalContent = modal.querySelector('.glass-panel');
+    gsap.fromTo(modalContent, 
+      { scale: 0.85, opacity: 0, y: 30 },
+      { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)' }
+    );
   }
 
-  // Draw Luxury Gold & Blush Confetti
+  // Draw Luxury Champagne Gold & Blush White Confetti
   if (typeof confetti === 'function') {
-    const end = Date.now() + (2 * 1000);
-
-    const colors = ['#D4AF37', '#E5C158', '#F7E7E7', '#FFFFFF'];
+    const end = Date.now() + (2.5 * 1000); // 2.5 seconds burst
+    const colors = ['#C5A059', '#E7D7B9', '#FAF0ED', '#FFFFFF'];
 
     (function frame() {
       confetti({
-        particleCount: 3,
+        particleCount: 2,
         angle: 60,
-        spread: 55,
-        origin: { x: 0 },
+        spread: 60,
+        origin: { x: 0, y: 0.8 },
         colors: colors
       });
       confetti({
-        particleCount: 3,
+        particleCount: 2,
         angle: 120,
-        spread: 55,
-        origin: { x: 1 },
+        spread: 60,
+        origin: { x: 1, y: 0.8 },
         colors: colors
       });
 
@@ -212,44 +219,4 @@ function triggerSuccessEffects() {
   }
 }
 
-/* ==========================================
-   RENDER RESPONSES IN ADMIN PANEL
-   ========================================== */
-function renderRsvpTable() {
-  const rsvpTableBody = document.getElementById('rsvp-table-body');
-  const adminView = document.getElementById('rsvp-admin-view');
-  
-  if (!rsvpTableBody || !adminView) return;
 
-  const rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
-
-  if (rsvps.length === 0) {
-    adminView.classList.add('hidden');
-    rsvpTableBody.innerHTML = '';
-    return;
-  }
-
-  // Show table if entries exist (useful for mock-up demonstrations)
-  adminView.classList.remove('hidden');
-
-  rsvpTableBody.innerHTML = rsvps.map((entry) => {
-    const statusColor = entry.attendance === 'Attending' ? 'text-green-500' : 'text-red-500';
-    return `
-      <tr class="border-b border-gold/10 hover:bg-gold/5">
-        <td class="py-2.5 font-semibold text-gold">${escapeHtml(entry.name)}</td>
-        <td class="py-2.5 opacity-80">${escapeHtml(entry.phone)}</td>
-        <td class="py-2.5 opacity-80">${entry.guests}</td>
-        <td class="py-2.5 ${statusColor} font-bold">${entry.attendance}</td>
-        <td class="py-2.5 italic opacity-70 truncate max-w-[150px]">${escapeHtml(entry.message)}</td>
-      </tr>
-    `;
-  }).join('');
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-}

@@ -26,24 +26,31 @@ function initGalleryFilter() {
 
       const filterValue = btn.getAttribute('data-filter');
 
-      // Animate gallery sorting
+      // Animate gallery sorting with slower, luxury eases
       galleryItems.forEach((item) => {
         const itemCategory = item.getAttribute('data-category');
         if (filterValue === 'all' || itemCategory === filterValue) {
-          gsap.to(item, {
-            scale: 1,
-            opacity: 1,
-            duration: 0.4,
-            display: 'block',
-            ease: 'power2.out'
-          });
+          item.style.display = 'block';
+          gsap.fromTo(item, 
+            { scale: 0.95, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            }
+          );
         } else {
           gsap.to(item, {
-            scale: 0.8,
+            scale: 0.95,
             opacity: 0,
-            duration: 0.3,
-            display: 'none',
-            ease: 'power2.in'
+            duration: 0.4,
+            ease: 'power2.in',
+            overwrite: 'auto',
+            onComplete: () => {
+              item.style.display = 'none';
+            }
           });
         }
       });
@@ -52,7 +59,7 @@ function initGalleryFilter() {
 }
 
 /* ==========================================
-   2. LIGHTBOX DIALOG
+   2. LIGHTBOX DIALOG WITH GSAP TRANSITIONS
    ========================================== */
 function initLightbox() {
   const lightbox = document.getElementById('lightbox');
@@ -68,7 +75,6 @@ function initLightbox() {
   // Open Lightbox on item click
   galleryItems.forEach((item) => {
     item.addEventListener('click', () => {
-      // Populate current active list based on active filters
       const activeFilter = document.querySelector('.filter-btn.bg-gold').getAttribute('data-filter');
       currentGalleryList = Array.from(galleryItems).filter((el) => {
         return activeFilter === 'all' || el.getAttribute('data-category') === activeFilter;
@@ -85,25 +91,37 @@ function initLightbox() {
     lightbox.classList.add('flex');
     document.body.style.overflow = 'hidden';
 
-    // GSAP entrance of lightbox image
+    // GSAP entrance of lightbox backdrop and image
+    gsap.fromTo(lightbox,
+      { backgroundColor: 'rgba(0,0,0,0)' },
+      { backgroundColor: 'rgba(0,0,0,0.96)', duration: 0.5, ease: 'power2.out' }
+    );
+
     gsap.fromTo(lightboxImg, 
       { scale: 0.9, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.4, ease: 'power2.out' }
+      { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' }
     );
   }
 
   function closeLightbox() {
-    gsap.to(lightboxImg, {
-      scale: 0.95,
-      opacity: 0,
-      duration: 0.3,
-      ease: 'power2.in',
+    gsap.timeline({
       onComplete: () => {
         lightbox.classList.add('hidden');
         lightbox.classList.remove('flex');
         document.body.style.overflow = '';
       }
-    });
+    })
+    .to(lightboxImg, {
+      scale: 0.95,
+      opacity: 0,
+      duration: 0.35,
+      ease: 'power2.in'
+    })
+    .to(lightbox, {
+      backgroundColor: 'rgba(0,0,0,0)',
+      duration: 0.35,
+      ease: 'power2.in'
+    }, '-=0.35');
   }
 
   function updateLightboxImage() {
@@ -119,7 +137,7 @@ function initLightbox() {
     currentImageIndex = (currentImageIndex + 1) % currentGalleryList.length;
     gsap.to(lightboxImg, {
       opacity: 0,
-      scale: 0.95,
+      scale: 0.97,
       duration: 0.2,
       onComplete: () => {
         updateLightboxImage();
@@ -132,7 +150,7 @@ function initLightbox() {
     currentImageIndex = (currentImageIndex - 1 + currentGalleryList.length) % currentGalleryList.length;
     gsap.to(lightboxImg, {
       opacity: 0,
-      scale: 0.95,
+      scale: 0.97,
       duration: 0.2,
       onComplete: () => {
         updateLightboxImage();
@@ -146,7 +164,6 @@ function initLightbox() {
   nextBtn.addEventListener('click', showNext);
   prevBtn.addEventListener('click', showPrev);
 
-  // Close lightbox on clicking backdrop area
   lightbox.addEventListener('click', (e) => {
     if (e.target === lightbox) {
       closeLightbox();
@@ -168,21 +185,19 @@ function initLightbox() {
 
   lightbox.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
-  });
+  }, { passive: true });
 
   lightbox.addEventListener('touchend', (e) => {
     touchEndX = e.changedTouches[0].screenX;
     handleSwipe();
-  });
+  }, { passive: true });
 
   function handleSwipe() {
     const swipeThreshold = 50;
     if (touchEndX < touchStartX - swipeThreshold) {
-      // Swiped Left -> Next Image
       showNext();
     }
     if (touchEndX > touchStartX + swipeThreshold) {
-      // Swiped Right -> Previous Image
       showPrev();
     }
   }

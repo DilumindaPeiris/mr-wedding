@@ -41,7 +41,6 @@ if (!window.gsap) {
 
 // Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
-  initLoadingScreen();
   initTheme();
   initNavigation();
   initCountdown();
@@ -51,189 +50,94 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================
-   1. LOADING SCREEN
-   ========================================== */
-function initLoadingScreen() {
-  const loadingScreen = document.getElementById('loading-screen');
-  const envelopeFlap = document.getElementById('envelope-flap');
-  const card = document.getElementById('invitation-card');
-  const seal = document.getElementById('envelope-seal');
-  const shimmer = document.querySelector('.shimmer-overlay');
-
-  if (!loadingScreen || !envelopeFlap || !card) return;
-
-  let isTriggered = false;
-
-  const startEnvelopeAnimation = () => {
-    if (isTriggered) return;
-    isTriggered = true;
-
-    const loadTimeline = gsap.timeline({
-      onComplete: () => {
-        // Smooth transition into Hero Section
-        gsap.timeline()
-          .to(card, {
-            scale: 2,
-            opacity: 0,
-            duration: 1.5,
-            ease: 'power2.inOut'
-          })
-          .to(loadingScreen, {
-            opacity: 0,
-            duration: 1.5,
-            ease: 'power2.inOut',
-            onComplete: () => {
-              loadingScreen.style.display = 'none';
-              triggerHeroAnimations();
-            }
-          }, '-=1.5');
-      }
-    });
-
-    // 1. Fade out Wax Seal
-    loadTimeline.to(seal, {
-      opacity: 0,
-      scale: 0.5,
-      y: 20,
-      duration: 0.7,
-      ease: 'power2.in'
-    });
-
-    // 2. Open Flap: Rotate top triangle 180 degrees backwards
-    loadTimeline.to(envelopeFlap, {
-      rotateX: -180,
-      duration: 1.5,
-      ease: 'power2.inOut'
-    }, '+=0.1');
-
-    // 3. Move Flap behind the card (reduce z-index) immediately after flipping past 90 degrees
-    loadTimeline.set(envelopeFlap, { zIndex: 5 }, '-=0.7');
-
-    // 4. Slide out invitation card and trigger card particles burst
-    loadTimeline.to(card, {
-      y: -180,
-      scale: 1.05,
-      opacity: 1,
-      zIndex: 25,
-      duration: 1.8,
-      ease: 'power3.out',
-      onStart: triggerLoadingParticles
-    }, '-=0.5');
-
-    // 5. Trigger shimmer glare animation passing over the invitation card
-    loadTimeline.to(shimmer, {
-      left: '150%',
-      duration: 1.2,
-      ease: 'power2.inOut'
-    }, '-=0.8');
-
-    // 6. Floating motion
-    loadTimeline.to(card, {
-      y: '-=12',
-      duration: 1.2,
-      yoyo: true,
-      repeat: 1,
-      ease: 'sine.inOut'
-    }, '-=0.2');
-  };
-
-  // Helper to generate floating particles rising from envelope
-  function triggerLoadingParticles() {
-    const container = document.getElementById('loading-particles');
-    if (!container) return;
-    
-    for (let i = 0; i < 25; i++) {
-      const p = document.createElement('div');
-      const isPetal = Math.random() > 0.45;
-      
-      p.className = 'absolute pointer-events-none rounded-full';
-      if (isPetal) {
-        p.style.background = 'radial-gradient(circle, #F7E7E7 0%, rgba(247,231,231,0) 80%)';
-        const size = Math.random() * 8 + 6;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-      } else {
-        p.style.background = 'radial-gradient(circle, #D4AF37 0%, rgba(212,175,55,0) 70%)';
-        const size = Math.random() * 4 + 2;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-      }
-      
-      // Center relative to envelope
-      p.style.left = '50%';
-      p.style.top = '50%';
-      container.appendChild(p);
-
-      // Animate rising up and dispersing
-      gsap.fromTo(p,
-        { scale: 0, opacity: 0, x: (Math.random() - 0.5) * 100, y: 50 },
-        {
-          scale: 1,
-          opacity: 0.8,
-          x: (Math.random() - 0.5) * 350,
-          y: -180 - Math.random() * 250,
-          rotation: Math.random() * 360,
-          duration: 2.2 + Math.random() * 1.5,
-          ease: 'power2.out',
-          onComplete: () => p.remove()
-        }
-      );
-    }
-  }
-
-  // Wax seal click triggers immediate open
-  seal.addEventListener('click', startEnvelopeAnimation);
-
-  // Run on window load automatically
-  window.addEventListener('load', () => {
-    setTimeout(startEnvelopeAnimation, 800);
-  });
-
-  // Fallback timeout in case load event takes too long
-  setTimeout(startEnvelopeAnimation, 4000);
-}
-
-/* ==========================================
    2. HERO ENTRANCE ANIMATIONS
    ========================================== */
 function triggerHeroAnimations() {
-  const tl = gsap.timeline();
+  const tl = gsap.timeline({
+    onComplete: () => {
+      // Add continuous slow panning/zooming effect to background
+      const heroBg = document.getElementById('hero-bg');
+      if (heroBg) {
+        heroBg.classList.add('ken-burns-zoom');
+      }
+      // Re-calculate GSAP scroll trigger positions since page height has changed
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    }
+  });
 
+  // 1. Zoom out background image and increase brightness
   tl.fromTo('#hero-bg', 
-    { scale: 1.15, filter: 'brightness(0.3)' },
-    { scale: 1.05, filter: 'brightness(0.9)', duration: 2, ease: 'power2.out' }
+    { scale: 1.15, filter: 'brightness(0.25) contrast(1.15)' },
+    { scale: 1.02, filter: 'brightness(0.85) contrast(1)', duration: 3.0, ease: 'power2.out' }
   );
 
+  // 2. Fade & Scale in Gold Floral Frame
   tl.fromTo('.floral-frame',
     { opacity: 0, scale: 0.95 },
-    { opacity: 0.8, scale: 1, duration: 1.5, ease: 'power1.out' },
+    { opacity: 0.8, scale: 1, duration: 2.2, ease: 'power2.out' },
+    '-=2.6'
+  );
+
+  // 3. Eyebrow "Save the date" slide down and fade in
+  tl.fromTo('#home .hero-eyebrow',
+    { opacity: 0, y: -35 },
+    { opacity: 0.9, y: 0, duration: 1.2, ease: 'back.out(1.5)' },
+    '-=1.8'
+  );
+
+  // 4. Stagger Bride & Groom Names + calligraphic "&" slide up and fade in
+  tl.fromTo(['#hero-title-1', '#home .font-script', '#hero-title-2'],
+    { opacity: 0, y: 45, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 1.6, stagger: 0.22, ease: 'power3.out' },
     '-=1.5'
   );
 
-  tl.fromTo('#home p:first-child',
-    { opacity: 0, y: -20 },
-    { opacity: 0.9, y: 0, duration: 0.8, ease: 'back.out(1.7)' },
-    '-=0.8'
-  );
-
-  tl.fromTo(['#hero-title-1', '#hero-title-2', '#home span'],
-    { opacity: 0, y: 40, scale: 0.9 },
-    { opacity: 1, y: 0, scale: 1, duration: 1.2, stagger: 0.2, ease: 'power3.out' },
-    '-=0.5'
-  );
-
-  tl.fromTo('#hero-subtitle',
-    { opacity: 0 },
-    { opacity: 0.95, duration: 0.8 },
-    '-=0.6'
-  );
-
-  tl.fromTo('#countdown',
+  // 5. Invitation detail paragraph ("Request the honour...") fades in AFTER names
+  tl.fromTo('#hero-invitation',
     { opacity: 0, y: 20 },
+    { opacity: 0.85, y: 0, duration: 1.2, ease: 'power2.out' },
+    '-=0.9'
+  );
+
+  // 6. Subtitle invitation quote slide up and fade in
+  tl.fromTo('#hero-subtitle',
+    { opacity: 0, y: 25 },
+    { opacity: 0.95, y: 0, duration: 1.2, ease: 'power2.out' },
+    '-=1.1'
+  );
+
+  // 7. Date banner line expansion (horizontal) and text fade in
+  tl.fromTo('.border-y',
+    { opacity: 0, scaleX: 0 },
+    { opacity: 1, scaleX: 1, duration: 1.4, ease: 'power3.inOut' },
+    '-=1.0'
+  );
+  
+  tl.fromTo('.border-y p',
+    { opacity: 0, y: 8 },
     { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' },
     '-=0.4'
   );
+
+  // 8. Countdown cells bounce-scale-in with stagger
+  tl.fromTo('#countdown .glass-panel',
+    { opacity: 0, y: 30, scale: 0.8 },
+    { opacity: 1, y: 0, scale: 1, duration: 1.0, stagger: 0.15, ease: 'back.out(1.3)' },
+    '-=0.8'
+  );
+
+  // 9. Scroll indicator bounce-fade-in
+  tl.fromTo('#home a[href="#details"]',
+    { opacity: 0, y: 15 },
+    { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' },
+    '-=0.5'
+  );
 }
+
+// Bind to window to allow global trigger from index.html timeout
+window.triggerHeroAnimations = triggerHeroAnimations;
 
 /* ==========================================
    3. THEME TOGGLER (DARK / LIGHT MODE)
@@ -539,14 +443,20 @@ function initScrollAnimations() {
   // Reveal Animations: Wedding details cards
   gsap.from('.detail-card', {
     opacity: 0,
-    y: 60,
-    stagger: 0.2,
-    duration: 1,
+    y: 40,
+    stagger: 0.15,
+    duration: 1.0,
+    ease: 'power2.out',
     scrollTrigger: {
       trigger: '#details',
-      start: 'top 75%'
+      start: 'top 98%'
     }
   });
+
+  // Safe fallback to make sure details card is visible even if scroll trigger fails to fire
+  setTimeout(() => {
+    gsap.to('.detail-card', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' });
+  }, 5500);
 
   // Animated Schedule progress line fill
   gsap.to('#timeline-progress-line', {
