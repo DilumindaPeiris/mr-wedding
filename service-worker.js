@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr-wedding-v2';
+const CACHE_NAME = 'mr-wedding-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,11 +7,11 @@ const ASSETS_TO_CACHE = [
   './js/gallery.js',
   './js/rsvp.js',
   './manifest.json',
-  './assets/images/hero_bg.png',
-  './assets/images/story_meeting.png',
-  './assets/images/story_date.png',
-  './assets/images/story_proposal.png',
-  './assets/images/story_wedding.png',
+  './assets/images/hero_bg.jpg',
+  './assets/images/story_meeting.jpg',
+  './assets/images/story_date.jpg',
+  './assets/images/story_proposal.jpg',
+  './assets/images/story_wedding.jpg',
   './assets/images/gallery_portrait.png',
   './assets/images/gallery_engagement.png',
   './assets/images/gallery_rings.png',
