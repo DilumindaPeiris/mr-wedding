@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madushi & Rageeth — Wedding Invitation</title>
+  <meta name="description" content="Together with our families, Madushi & Rageeth invite you to celebrate the beginning of forever on 30 July 2026. Discover our story, event details, and RSVP online.">
+  
+  <!-- SEO & Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Madushi & Rageeth — Wedding Invitation">
+  <meta property="og:description" content="Together with our families, Madushi & Rageeth invite you to celebrate the beginning of forever on 30 July 2026. Discover our story, event details, and RSVP online.">
+  <meta property="og:image" content="./assets/images/hero_bg.png">
+  <meta property="og:url" content="https://madushi-rageeth.wedding">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Madushi & Rageeth — Wedding Invitation">
+  <meta name="twitter:description" content="Together with our families, Madushi & Rageeth invite you to celebrate the beginning of forever on 30 July 2026. Discover our story, event details, and RSVP online.">
+  <meta name="twitter:image" content="./assets/images/hero_bg.png">
+
+  <!-- PWA Manifest & Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4AF37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./assets/images/gallery_rings.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#D4AF37',
+              dark: '#AA8C2C',
+              light: '#E5C158'
+            },
+            ivory: {
+              DEFAULT: '#F8F4EE',
+              dark: '#121212'
+            },
+            charcoal: '#2E2E2E',
+            blush: {
+              DEFAULT: '#F7E7E7',
+              dark: '#261A1A'
+            }
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Wedding of Madushi & Rageeth",
+    "startDate": "2026-07-30T09:30:00+05:30",
+    "endDate": "2026-07-30T15:00:00+05:30",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+      "@type": "Place",
+      "name": "Avinka Grand",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 436/B/1, Thalagala",
+        "addressLocality": "Kiriwaththuduwa",
+        "addressCountry": "LK"
+      }
+    },
+    "description": "Together with our families, Madushi & Rageeth invite you to celebrate our wedding."
+  }
+  </script>
+</head>
+<body class="antialiased">
+
+  <!-- Page Transition Overlay -->
+  <div id="transition-overlay"></div>
+
+  <!-- PWA Install Prompt -->
+  <div id="pwa-install-banner" class="fixed bottom-24 left-4 right-4 md:left-auto md:right-4 md:w-80 glass-panel p-4 rounded-xl z-40 hidden flex-col gap-3 transition-all duration-300">
+    <div class="flex items-start justify-between">
+      <div>
+        <h4 class="font-serif font-bold text-sm text-gold">Install Invitation App</h4>
+        <p class="text-xs text-[var(--text-secondary)] mt-1">Add this invitation to your home screen for quick offline access.</p>
+      </div>
+      <button id="close-pwa-banner" aria-label="Close prompt" class="text-xs opacity-60 hover:opacity-100"><i class="fa-solid fa-xmark text-sm"></i></button>
+    </div>
+    <button id="btn-install-pwa" class="w-full bg-gold hover:bg-gold-dark text-charcoal font-bold py-2 px-4 rounded text-xs transition duration-300">Install Now</button>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg-primary)] overflow-hidden transition-all duration-1000">
+    <!-- Particles Inside Loading Screen -->
+    <div id="loading-particles" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <div id="envelope-wrapper" class="relative flex flex-col items-center justify-center scale-[0.8] sm:scale-100 z-10" style="perspective: 1000px;">
+      
+      <!-- The Envelope -->
+      <div id="envelope" class="relative w-[340px] h-[230px] md:w-[460px] md:h-[310px] bg-[#EADFC9] rounded-b-xl shadow-2xl border border-[#D5C6AC]" style="transform-style: preserve-3d;">
+        
+        <!-- Envelope Flap (Top Triangle) -->
+        <div id="envelope-flap" class="absolute top-0 left-0 w-full h-[60%] origin-top z-30 flex items-center justify-center shadow-sm" 
+             style="clip-path: polygon(0% 0%, 100% 0%, 50% 100%); background: #EDE5D9; border-bottom: 2px solid var(--gold); transform-style: preserve-3d; transform-origin: top center;">
+          <!-- Wax Seal / Gold Monogram -->
+          <div id="envelope-seal" class="absolute bottom-4 flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-primary)] border-2 border-gold shadow-md text-gold font-serif font-bold text-sm tracking-tighter cursor-pointer hover:scale-105 transition-transform duration-300">
+            M&R
+          </div>
+        </div>
+
+        <!-- Left Flap (Front Pocket Left) -->
+        <div class="absolute inset-0 z-20" style="clip-path: polygon(0% 0%, 0% 100%, 53% 50%); background: #F3EBE0; border-left: 1px solid rgba(212, 175, 55, 0.1);"></div>
+        
+        <!-- Right Flap (Front Pocket Right) -->
+        <div class="absolute inset-0 z-20" style="clip-path: polygon(100% 0%, 100% 100%, 47% 50%); background: #F3EBE0; border-right: 1px solid rgba(212, 175, 55, 0.1);"></div>
+        
+        <!-- Bottom Flap (Front Pocket Bottom) -->
+        <div class="absolute inset-0 z-20" style="clip-path: polygon(0% 100%, 100% 100%, 50% 47%); background: #EADFC9; border-bottom: 1px solid rgba(212, 175, 55, 0.15);"></div>
+
+        <!-- Invitation Card (Hidden inside the pocket) -->
+        <div id="invitation-card" class="absolute top-4 left-[6%] w-[88%] h-[88%] bg-[var(--bg-primary)] rounded-lg border border-gold/30 shadow-lg p-4 md:p-6 flex flex-col items-center justify-center text-center z-10 translate-y-[20px] opacity-0 overflow-hidden" 
+             style="background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0); background-size: 16px 16px;">
+          <!-- Gold Shimmer Overlay -->
+          <div class="shimmer-overlay absolute top-0 left-[-150%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[-20deg] z-10"></div>
+          
+          <!-- Inner Gold Border Frame -->
+          <div class="border border-gold/35 w-full h-full p-4 flex flex-col justify-center items-center gap-1 md:gap-2 rounded-md">
+            <!-- Tiny Top Ornament -->
+            <div class="text-[9px] text-gold tracking-[0.2em] uppercase opacity-75 flex items-center gap-2">
+              <i class="fa-solid fa-heart text-[8px] animate-pulse"></i> Save The Date <i class="fa-solid fa-heart text-[8px] animate-pulse"></i>
+            </div>
+            <div class="w-12 h-[0.5px] bg-gold/30 my-1"></div>
+            
+            <h2 class="font-serif text-xl md:text-3xl text-gold font-normal tracking-wider leading-none">MADUSHI</h2>
+            <span class="font-serif text-gold text-sm my-0.5">&</span>
+            <h2 class="font-serif text-xl md:text-3xl text-gold font-normal tracking-wider leading-none">RAGEETH</h2>
+            
+            <div class="w-12 h-[0.5px] bg-gold/30 my-1"></div>
+            <p class="font-serif text-[11px] md:text-xs text-gold tracking-[0.25em] font-semibold mt-1">30 JULY 2026</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Particle Background Layer -->
+  <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-navbar py-4 px-6 md:px-12 flex justify-between items-center">
+    <a href="#home" class="font-serif text-xl md:text-2xl text-gold tracking-widest font-bold">M & R</a>
+    
+    <!-- Desktop Menu -->
+    <div class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider">
+      <a href="#home" class="nav-link text-gold transition duration-300">Home</a>
+      <a href="#story" class="nav-link hover:text-gold transition duration-300">Our Story</a>
+      <a href="#details" class="nav-link hover:text-gold transition duration-300">Details</a>
+      <a href="#timeline" class="nav-link hover:text-gold transition duration-300">Timeline</a>
+      <a href="#gallery" class="nav-link hover:text-gold transition duration-300">Gallery</a>
+      <a href="#family" class="nav-link hover:text-gold transition duration-300">Family</a>
+      <a href="#rsvp" class="nav-link hover:text-gold transition duration-300">RSVP</a>
+      <a href="#contact" class="nav-link hover:text-gold transition duration-300">Contact</a>
+    </div>
+
+    <!-- Theme Control & Hamburger -->
+    <div class="flex items-center gap-4">
+      <!-- Dark/Light Theme Button -->
+      <button id="theme-toggle" aria-label="Toggle theme" class="p-2 text-gold hover:scale-110 transition duration-300">
+        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+        <i class="fa-solid fa-sun text-lg hidden dark:block"></i>
+      </button>
+      
+      <!-- Hamburger Toggle -->
+      <button id="menu-toggle" aria-label="Open menu" class="lg:hidden p-2 text-gold hover:scale-105 transition duration-300">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Full-screen Overlay Menu -->
+  <div id="mobile-menu" class="fixed inset-0 bg-[var(--bg-primary)] z-35 flex flex-col items-center justify-center gap-8 text-lg font-serif uppercase tracking-widest translate-x-full transition-transform duration-500">
+    <a href="#home" class="mobile-nav-link text-gold font-bold">Home</a>
+    <a href="#story" class="mobile-nav-link hover:text-gold">Our Story</a>
+    <a href="#details" class="mobile-nav-link hover:text-gold">Details</a>
+    <a href="#timeline" class="mobile-nav-link hover:text-gold">Timeline</a>
+    <a href="#gallery" class="mobile-nav-link hover:text-gold">Gallery</a>
+    <a href="#family" class="mobile-nav-link hover:text-gold">Family</a>
+    <a href="#rsvp" class="mobile-nav-link hover:text-gold">RSVP</a>
+    <a href="#contact" class="mobile-nav-link hover:text-gold">Contact</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="min-h-screen relative flex flex-col justify-center items-center text-center px-6 overflow-hidden z-10">
+    <!-- Parallax Image Background -->
+    <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 filter brightness-95 dark:brightness-75 z-0" style="background-image: url('assets/images/hero_bg.png'); transform: scale(1.05);" id="hero-bg"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent z-0"></div>
+
+    <!-- Gold Floral Frame -->
+    <div class="floral-frame rounded-lg opacity-80"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-4xl flex flex-col items-center gap-6 mt-16">
+      <p class="font-serif text-gold text-sm md:text-lg tracking-[0.4em] uppercase opacity-90 animate-pulse">Save The Date · 30 . 07 . 2026</p>
+      
+      <div class="flex flex-col my-4">
+        <h1 class="font-serif text-5xl md:text-8xl text-gold font-normal tracking-wide" id="hero-title-1">MADUSHI</h1>
+        <span class="font-serif text-gold text-2xl md:text-3xl my-2">&</span>
+        <h1 class="font-serif text-5xl md:text-8xl text-gold font-normal tracking-wide" id="hero-title-2">RAGEETH</h1>
+      </div>
+
+      <p class="text-sm md:text-base max-w-xl mx-auto tracking-wider leading-relaxed opacity-95 text-[var(--text-secondary)]" id="hero-subtitle">
+        "Together with our families, we invite you to celebrate the beginning of forever."
+      </p>
+
+      <div class="border-y border-gold py-2 px-8 my-4">
+        <p class="font-serif text-xl md:text-2xl text-gold tracking-[0.25em]">30 JULY 2026</p>
+      </div>
+
+      <!-- Real-time Countdown Timer -->
+      <div id="countdown" class="flex gap-4 md:gap-8 mt-6">
+        <div class="glass-panel w-16 h-20 md:w-24 md:h-28 flex flex-col justify-center items-center rounded-lg">
+          <span id="days" class="font-serif text-2xl md:text-4xl text-gold font-bold">00</span>
+          <span class="text-[9px] md:text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mt-1">Days</span>
+        </div>
+        <div class="glass-panel w-16 h-20 md:w-24 md:h-28 flex flex-col justify-center items-center rounded-lg">
+          <span id="hours" class="font-serif text-2xl md:text-4xl text-gold font-bold">00</span>
+          <span class="text-[9px] md:text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mt-1">Hours</span>
+        </div>
+        <div class="glass-panel w-16 h-20 md:w-24 md:h-28 flex flex-col justify-center items-center rounded-lg">
+          <span id="minutes" class="font-serif text-2xl md:text-4xl text-gold font-bold">00</span>
+          <span class="text-[9px] md:text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mt-1">Mins</span>
+        </div>
+        <div class="glass-panel w-16 h-20 md:w-24 md:h-28 flex flex-col justify-center items-center rounded-lg">
+          <span id="seconds" class="font-serif text-2xl md:text-4xl text-gold font-bold">00</span>
+          <span class="text-[9px] md:text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mt-1">Secs</span>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#story" aria-label="Scroll down to story" class="mt-16 flex flex-col items-center gap-2 text-gold animate-bounce hover:opacity-85 transition duration-300">
+        <span class="text-xs uppercase tracking-[0.2em] font-semibold">Our Story</span>
+        <i class="fa-solid fa-chevron-down text-sm"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- OUR STORY SECTION -->
+  <section id="story" class="py-24 px-6 md:px-12 max-w-7xl mx-auto z-10 relative">
+    <div class="text-center mb-16">
+      <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">The Journey</span>
+      <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Our Love Story</h2>
+      <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+    </div>
+
+    <!-- Timeline Grid -->
+    <div class="relative flex flex-col gap-16 md:gap-24">
+      <!-- Vertical center line on large screens -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-gold opacity-30 transform -translate-x-1/2"></div>
+
+      <!-- Timeline Item 1 -->
+      <div class="story-item flex flex-col md:flex-row gap-8 items-center md:even:flex-row-reverse relative">
+        <div class="w-full md:w-1/2 flex justify-center">
+          <div class="overflow-hidden rounded-xl glass-panel p-2 w-full max-w-md aspect-video group">
+            <img src="assets/images/story_meeting.png" alt="First Meeting illustration" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          </div>
+        </div>
+        <!-- Timeline Marker -->
+        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border border-gold bg-[var(--bg-primary)] items-center justify-center z-10">
+          <div class="w-3 h-3 rounded-full bg-gold"></div>
+        </div>
+        <div class="w-full md:w-1/2 px-4 md:px-12 flex flex-col gap-3 justify-center text-center md:text-left md:group-even:text-right">
+          <span class="font-serif text-gold text-sm tracking-widest">Chapter 01 · Spring 2021</span>
+          <h3 class="font-serif text-xl md:text-2xl text-gold font-semibold">First Meeting</h3>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+            A chance encounter that quietly rewrote the rest of our story.
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 2 -->
+      <div class="story-item flex flex-col md:flex-row-reverse gap-8 items-center relative">
+        <div class="w-full md:w-1/2 flex justify-center">
+          <div class="overflow-hidden rounded-xl glass-panel p-2 w-full max-w-md aspect-video group">
+            <img src="assets/images/story_date.png" alt="First Date illustration" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          </div>
+        </div>
+        <!-- Timeline Marker -->
+        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border border-gold bg-[var(--bg-primary)] items-center justify-center z-10">
+          <div class="w-3 h-3 rounded-full bg-gold"></div>
+        </div>
+        <div class="w-full md:w-1/2 px-4 md:px-12 flex flex-col gap-3 justify-center text-center md:text-right">
+          <span class="font-serif text-gold text-sm tracking-widest">Chapter 02 · Summer 2021</span>
+          <h3 class="font-serif text-xl md:text-2xl text-gold font-semibold">First Date</h3>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+            Candlelight, laughter, and a realisation that this was something rare.
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 3 -->
+      <div class="story-item flex flex-col md:flex-row gap-8 items-center relative">
+        <div class="w-full md:w-1/2 flex justify-center">
+          <div class="overflow-hidden rounded-xl glass-panel p-2 w-full max-w-md aspect-video group">
+            <img src="assets/images/story_proposal.png" alt="Proposal illustration" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          </div>
+        </div>
+        <!-- Timeline Marker -->
+        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border border-gold bg-[var(--bg-primary)] items-center justify-center z-10">
+          <div class="w-3 h-3 rounded-full bg-gold"></div>
+        </div>
+        <div class="w-full md:w-1/2 px-4 md:px-12 flex flex-col gap-3 justify-center text-center md:text-left">
+          <span class="font-serif text-gold text-sm tracking-widest">Chapter 03 · Winter 2025</span>
+          <h3 class="font-serif text-xl md:text-2xl text-gold font-semibold">The Proposal</h3>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+            Beneath a sky of stars, a question — and a beautiful, certain yes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 4 -->
+      <div class="story-item flex flex-col md:flex-row-reverse gap-8 items-center relative">
+        <div class="w-full md:w-1/2 flex justify-center">
+          <div class="overflow-hidden rounded-xl glass-panel p-2 w-full max-w-md aspect-video group">
+            <img src="assets/images/story_wedding.png" alt="Wedding Day illustration" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          </div>
+        </div>
+        <!-- Timeline Marker -->
+        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border border-gold bg-[var(--bg-primary)] items-center justify-center z-10">
+          <div class="w-3 h-3 rounded-full bg-gold"></div>
+        </div>
+        <div class="w-full md:w-1/2 px-4 md:px-12 flex flex-col gap-3 justify-center text-center md:text-right">
+          <span class="font-serif text-gold text-sm tracking-widest">Chapter 04 · 30 July 2026</span>
+          <h3 class="font-serif text-xl md:text-2xl text-gold font-semibold">Wedding Day</h3>
+          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+            The day we promise forever, surrounded by the people we love most.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDDING DETAILS SECTION -->
+  <section id="details" class="py-24 px-6 md:px-12 bg-[var(--blush)] transition-colors duration-700 z-10 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">Join Us</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Wedding Details</h2>
+        <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+      </div>
+
+      <!-- Ceremony & Reception Glass Cards -->
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+        <!-- Section A: Ceremony Card -->
+        <div class="glass-panel p-8 md:p-12 rounded-2xl flex flex-col justify-between items-center text-center gap-6 detail-card transition duration-500 hover:shadow-2xl">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full border border-gold flex items-center justify-center text-gold text-2xl mb-4">
+              <i class="fa-solid fa-church"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-gold font-bold tracking-wider mb-2">The Ceremony</h3>
+            <p class="font-serif text-xs text-gold uppercase tracking-[0.2em] mb-4">Traditional Poruwa & Vows</p>
+          </div>
+
+          <div class="flex flex-col gap-3 text-sm text-[var(--text-secondary)] w-full border-t border-gold/10 pt-6">
+            <p class="flex items-center justify-center gap-2"><i class="fa-regular fa-calendar-days text-gold"></i> <span>Thursday, 30 July 2026</span></p>
+            <p class="flex items-center justify-center gap-2"><i class="fa-regular fa-clock text-gold"></i> <span>From 9:30 AM · Poruwa at 10:26 AM</span></p>
+            <p class="flex items-center justify-center gap-2"><i class="fa-solid fa-location-dot text-gold"></i> <span class="font-semibold">Avinka Grand</span></p>
+            <p class="text-xs italic px-6 mt-1">No. 436/B/1, Thalagala, Kiriwaththuduwa, Sri Lanka</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 w-full mt-6">
+            <button onclick="addToCalendar('Ceremony', '20260730T093000', '20260730T120000', 'Avinka Grand, Thalagala, Kiriwaththuduwa')" class="flex-1 bg-transparent border border-gold hover:bg-gold hover:text-charcoal text-gold font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider transition-all duration-300">
+              <i class="fa-regular fa-calendar-plus mr-2"></i> Add To Calendar
+            </button>
+            <a href="https://maps.google.com/?q=No.%20436%2FB%2F1%2C%20Thalagala%2C%20Kiriwaththuduwa%2C%20Sri%20Lanka" target="_blank" class="flex-1 bg-gold hover:bg-gold-dark text-charcoal font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider transition-all duration-300 text-center">
+              <i class="fa-solid fa-route mr-2"></i> Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Section B: Reception Card -->
+        <div class="glass-panel p-8 md:p-12 rounded-2xl flex flex-col justify-between items-center text-center gap-6 detail-card transition duration-500 hover:shadow-2xl">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full border border-gold flex items-center justify-center text-gold text-2xl mb-4">
+              <i class="fa-solid fa-champagne-glasses"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-gold font-bold tracking-wider mb-2">The Reception</h3>
+            <p class="font-serif text-xs text-gold uppercase tracking-[0.2em] mb-4">Celebrations & Reception</p>
+          </div>
+
+          <div class="flex flex-col gap-3 text-sm text-[var(--text-secondary)] w-full border-t border-gold/10 pt-6">
+            <p class="flex items-center justify-center gap-2"><i class="fa-regular fa-calendar-days text-gold"></i> <span>Thursday, 30 July 2026</span></p>
+            <p class="flex items-center justify-center gap-2"><i class="fa-regular fa-clock text-gold"></i> <span>To follow the ceremony</span></p>
+            <p class="flex items-center justify-center gap-2"><i class="fa-solid fa-location-dot text-gold"></i> <span class="font-semibold">Avinka Grand</span></p>
+            <p class="text-xs italic px-6 mt-1">No. 436/B/1, Thalagala, Kiriwaththuduwa, Sri Lanka</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 w-full mt-6">
+            <button onclick="addToCalendar('Reception', '20260730T123000', '20260730T160000', 'Avinka Grand, Thalagala, Kiriwaththuduwa')" class="flex-1 bg-transparent border border-gold hover:bg-gold hover:text-charcoal text-gold font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider transition-all duration-300">
+              <i class="fa-regular fa-calendar-plus mr-2"></i> Add To Calendar
+            </button>
+            <a href="https://maps.google.com/?q=No.%20436%2FB%2F1%2C%20Thalagala%2C%20Kiriwaththuduwa%2C%20Sri%20Lanka" target="_blank" class="flex-1 bg-gold hover:bg-gold-dark text-charcoal font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider transition-all duration-300 text-center">
+              <i class="fa-solid fa-route mr-2"></i> Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Iframe Embed -->
+      <div class="mt-16 overflow-hidden rounded-2xl glass-panel p-2 shadow-xl aspect-[16/9] w-full max-h-96">
+        <iframe class="w-full h-full rounded-xl filter grayscale dark:invert-[0.9] dark:hue-rotate-180" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.112108139598!2d80.02299867585973!3d6.75619182041262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae24fe282d8c3df%3A0xc665b128509c25f4!2sAvinka%20Grand!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT TIMELINE SECTION -->
+  <section id="timeline" class="py-24 px-6 md:px-12 max-w-5xl mx-auto z-10 relative">
+    <div class="text-center mb-20">
+      <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">The Big Day</span>
+      <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Order of Celebration</h2>
+      <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+    </div>
+
+    <!-- Timeline Wrapper -->
+    <div class="relative pl-6 md:pl-0">
+      <!-- Scrolling Animated line -->
+      <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gold/10 transform md:-translate-x-1/2"></div>
+      <div id="timeline-progress-line" class="absolute left-6 md:left-1/2 top-0 w-[2px] bg-gold transform md:-translate-x-1/2 origin-top" style="height: 0%"></div>
+
+      <!-- Event List -->
+      <div class="flex flex-col gap-12 md:gap-16">
+        
+        <!-- Event 1 -->
+        <div class="timeline-row flex flex-col md:flex-row relative items-start md:items-center">
+          <div class="hidden md:block w-1/2 pr-12 text-right">
+            <span class="font-serif text-lg text-gold font-bold">9:30 AM</span>
+          </div>
+          <!-- Node Dot -->
+          <div class="absolute left-0 md:left-1/2 transform -translate-x-[7px] md:-translate-x-1/2 w-4 h-4 rounded-full border-2 border-gold bg-[var(--bg-primary)] z-10"></div>
+          <div class="w-full md:w-1/2 pl-6 md:pl-12">
+            <span class="md:hidden block font-serif text-gold font-bold mb-1 text-sm">9:30 AM</span>
+            <h4 class="font-serif text-lg text-gold font-semibold">Guest Arrival & Welcome</h4>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">Doors open — guests welcomed with refreshments</p>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="timeline-row flex flex-col md:flex-row relative items-start md:items-center">
+          <div class="hidden md:block w-1/2 pr-12 text-right">
+            <span class="font-serif text-lg text-gold font-bold">10:26 AM</span>
+          </div>
+          <!-- Node Dot -->
+          <div class="absolute left-0 md:left-1/2 transform -translate-x-[7px] md:-translate-x-1/2 w-4 h-4 rounded-full border-2 border-gold bg-[var(--bg-primary)] z-10"></div>
+          <div class="w-full md:w-1/2 pl-6 md:pl-12">
+            <span class="md:hidden block font-serif text-gold font-bold mb-1 text-sm">10:26 AM</span>
+            <h4 class="font-serif text-lg text-gold font-semibold">Poruwa Ceremony</h4>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">The auspicious traditional ritual uniting Madushi & Rageeth</p>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="timeline-row flex flex-col md:flex-row relative items-start md:items-center">
+          <div class="hidden md:block w-1/2 pr-12 text-right">
+            <span class="font-serif text-lg text-gold font-bold">11:30 AM</span>
+          </div>
+          <!-- Node Dot -->
+          <div class="absolute left-0 md:left-1/2 transform -translate-x-[7px] md:-translate-x-1/2 w-4 h-4 rounded-full border-2 border-gold bg-[var(--bg-primary)] z-10"></div>
+          <div class="w-full md:w-1/2 pl-6 md:pl-12">
+            <span class="md:hidden block font-serif text-gold font-bold mb-1 text-sm">11:30 AM</span>
+            <h4 class="font-serif text-lg text-gold font-semibold">Religious Blessings</h4>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">Formal exchange of vows and rings</p>
+          </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="timeline-row flex flex-col md:flex-row relative items-start md:items-center">
+          <div class="hidden md:block w-1/2 pr-12 text-right">
+            <span class="font-serif text-lg text-gold font-bold">12:30 PM</span>
+          </div>
+          <!-- Node Dot -->
+          <div class="absolute left-0 md:left-1/2 transform -translate-x-[7px] md:-translate-x-1/2 w-4 h-4 rounded-full border-2 border-gold bg-[var(--bg-primary)] z-10"></div>
+          <div class="w-full md:w-1/2 pl-6 md:pl-12">
+            <span class="md:hidden block font-serif text-gold font-bold mb-1 text-sm">12:30 PM</span>
+            <h4 class="font-serif text-lg text-gold font-semibold">Wedding Luncheon</h4>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">Sit-down reception with family and friends</p>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="timeline-row flex flex-col md:flex-row relative items-start md:items-center">
+          <div class="hidden md:block w-1/2 pr-12 text-right">
+            <span class="font-serif text-lg text-gold font-bold">2:00 PM</span>
+          </div>
+          <!-- Node Dot -->
+          <div class="absolute left-0 md:left-1/2 transform -translate-x-[7px] md:-translate-x-1/2 w-4 h-4 rounded-full border-2 border-gold bg-[var(--bg-primary)] z-10"></div>
+          <div class="w-full md:w-1/2 pl-6 md:pl-12">
+            <span class="md:hidden block font-serif text-gold font-bold mb-1 text-sm">2:00 PM</span>
+            <h4 class="font-serif text-lg text-gold font-semibold">Photography & Celebrations</h4>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">Group photographs, toasts & joyful festivities</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-24 px-6 md:px-12 bg-[var(--blush)] transition-colors duration-700 z-10 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">Visual Story</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Invitation Gallery</h2>
+        <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+      </div>
+
+      <!-- Category Filter Controls -->
+      <div class="flex flex-wrap justify-center gap-4 mb-10 text-xs font-semibold uppercase tracking-wider">
+        <button class="filter-btn px-6 py-2 border border-gold rounded-full text-gold bg-gold text-charcoal shadow-md transition-all duration-300" data-filter="all">All Photos</button>
+        <button class="filter-btn px-6 py-2 border border-gold/30 rounded-full text-[var(--text-secondary)] hover:text-gold hover:border-gold transition-all duration-300" data-filter="couple">Couple</button>
+        <button class="filter-btn px-6 py-2 border border-gold/30 rounded-full text-[var(--text-secondary)] hover:text-gold hover:border-gold transition-all duration-300" data-filter="engagement">Engagement</button>
+        <button class="filter-btn px-6 py-2 border border-gold/30 rounded-full text-[var(--text-secondary)] hover:text-gold hover:border-gold transition-all duration-300" data-filter="details">Details</button>
+      </div>
+
+      <!-- Masonry Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="gallery-grid">
+        <!-- Photo 1 -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/5] relative group cursor-pointer" data-category="couple">
+          <img src="assets/images/gallery_portrait.png" alt="Couple portrait" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+        <!-- Photo 2 -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/3] relative group cursor-pointer" data-category="engagement">
+          <img src="assets/images/gallery_engagement.png" alt="Engagement shoot" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+        <!-- Photo 3 -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/5] relative group cursor-pointer" data-category="details">
+          <img src="assets/images/gallery_rings.png" alt="Wedding Rings" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+        <!-- Photo 4 (reusing proposal as couple illustration) -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/3] relative group cursor-pointer" data-category="couple">
+          <img src="assets/images/story_proposal.png" alt="Monogram logo image" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+        <!-- Photo 5 -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/5] relative group cursor-pointer" data-category="engagement">
+          <img src="assets/images/hero_bg.png" alt="Hero background Couple" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+        <!-- Photo 6 -->
+        <div class="gallery-item glass-panel p-2 rounded-xl overflow-hidden aspect-[4/3] relative group cursor-pointer" data-category="details">
+          <img src="assets/images/story_wedding.png" alt="Wedding path couple walking" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-700 loading-lazy" loading="lazy">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm hidden flex-col items-center justify-center p-4">
+    <!-- Close Button -->
+    <button id="close-lightbox" aria-label="Close lightbox" class="absolute top-6 right-6 text-white text-3xl hover:text-gold transition duration-300 focus:outline-none">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <!-- Arrow Buttons -->
+    <button id="prev-btn" aria-label="Previous photo" class="absolute left-6 text-white text-4xl hover:text-gold transition duration-300 focus:outline-none hidden md:block">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button id="next-btn" aria-label="Next photo" class="absolute right-6 text-white text-4xl hover:text-gold transition duration-300 focus:outline-none hidden md:block">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    
+    <!-- Lightbox Image -->
+    <div class="max-w-4xl max-h-[80vh] flex items-center justify-center p-2">
+      <img id="lightbox-img" src="" alt="Lightbox image" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <!-- Navigation Dots or Text -->
+    <div id="lightbox-caption" class="text-white font-serif mt-4 text-sm tracking-widest text-center"></div>
+  </div>
+
+  <!-- FAMILY SECTION -->
+  <section id="family" class="py-24 px-6 md:px-12 max-w-6xl mx-auto z-10 relative">
+    <div class="text-center mb-16">
+      <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">Our Pillars</span>
+      <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Family & Blessings</h2>
+      <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+    </div>
+
+    <!-- Family Grid -->
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+      <!-- Bride's Family -->
+      <div class="glass-panel p-8 md:p-12 rounded-2xl flex flex-col items-center text-center gap-6 family-card">
+        <h3 class="font-serif text-2xl text-gold font-bold tracking-wider">The Bride's Family</h3>
+        
+        <!-- Elegant Divider -->
+        <div class="flex items-center gap-3 w-1/2 justify-center opacity-60">
+          <div class="h-[1px] bg-gold w-full"></div>
+          <i class="fa-solid fa-seedling text-gold text-xs"></i>
+          <div class="h-[1px] bg-gold w-full"></div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <p class="font-serif text-lg font-semibold text-gold">Mr. M. Somasiri Perera & Mrs. T. Manel Muditha</p>
+          <span class="text-xs uppercase tracking-widest opacity-65">Parents of the Bride</span>
+        </div>
+
+        <p class="text-sm italic leading-relaxed text-[var(--text-secondary)]">
+          "With grateful hearts, we present our beloved daughter Madushi on the threshold of a new beginning."
+        </p>
+      </div>
+
+      <!-- Groom's Family -->
+      <div class="glass-panel p-8 md:p-12 rounded-2xl flex flex-col items-center text-center gap-6 family-card">
+        <h3 class="font-serif text-2xl text-gold font-bold tracking-wider">The Groom's Family</h3>
+        
+        <!-- Elegant Divider -->
+        <div class="flex items-center gap-3 w-1/2 justify-center opacity-60">
+          <div class="h-[1px] bg-gold w-full"></div>
+          <i class="fa-solid fa-seedling text-gold text-xs"></i>
+          <div class="h-[1px] bg-gold w-full"></div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <p class="font-serif text-lg font-semibold text-gold">Mr. R. M. Nishantha Kumara Rathnayaka & Mrs. B. Vijitha Mallika Senevirathna</p>
+          <span class="text-xs uppercase tracking-widest opacity-65">Parents of the Groom</span>
+        </div>
+
+        <p class="text-sm italic leading-relaxed text-[var(--text-secondary)]">
+          "With joy and pride, we welcome Madushi into our family alongside our dear son Rageeth."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP SECTION -->
+  <section id="rsvp" class="py-24 px-6 md:px-12 bg-[var(--blush)] transition-colors duration-700 z-10 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">Reservation</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Kindly RSVP</h2>
+        <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+        <p class="text-xs text-[var(--text-secondary)] mt-4 tracking-widest uppercase">Please respond by 30 June 2026</p>
+      </div>
+
+      <!-- RSVP Glass Form -->
+      <div class="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl">
+        <form id="rsvp-form" novalidate class="flex flex-col gap-6">
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-2">
+              <label for="name" class="text-xs font-semibold uppercase tracking-wider text-gold">Full Name *</label>
+              <input type="text" id="name" required class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none" placeholder="Your Name">
+              <span class="error-msg text-[10px] text-red-500 hidden">Please enter your full name.</span>
+            </div>
+
+            <!-- Contact Number -->
+            <div class="flex flex-col gap-2">
+              <label for="phone" class="text-xs font-semibold uppercase tracking-wider text-gold">Contact Number *</label>
+              <input type="tel" id="phone" required class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none" placeholder="+94 77 123 4567">
+              <span class="error-msg text-[10px] text-red-500 hidden">Please enter a valid phone number.</span>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Email Address -->
+            <div class="flex flex-col gap-2">
+              <label for="email" class="text-xs font-semibold uppercase tracking-wider text-gold">Email Address *</label>
+              <input type="email" id="email" required class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none" placeholder="email@address.com">
+              <span class="error-msg text-[10px] text-red-500 hidden">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Number of Guests -->
+            <div class="flex flex-col gap-2">
+              <label for="guests" class="text-xs font-semibold uppercase tracking-wider text-gold">Number of Guests *</label>
+              <select id="guests" required class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none">
+                <option value="" disabled selected>Select guest count</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+              <span class="error-msg text-[10px] text-red-500 hidden">Please select the number of guests.</span>
+            </div>
+          </div>
+
+          <!-- Attendance Confirmation -->
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold">Attendance Confirmation *</span>
+            <div class="flex gap-6">
+              <label class="flex items-center gap-2 cursor-pointer text-sm">
+                <input type="radio" name="attendance" value="attending" required class="accent-gold w-4 h-4">
+                <span>Joyfully Accept</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sm">
+                <input type="radio" name="attendance" value="declined" required class="accent-gold w-4 h-4">
+                <span>Regretfully Decline</span>
+              </label>
+            </div>
+            <span class="error-msg text-[10px] text-red-500 hidden">Please confirm your attendance.</span>
+          </div>
+
+          <!-- Dietary Requirements -->
+          <div class="flex flex-col gap-2">
+            <label for="dietary" class="text-xs font-semibold uppercase tracking-wider text-gold">Dietary Requirements</label>
+            <input type="text" id="dietary" class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none" placeholder="e.g. Vegetarian, Gluten-Free, Allergies">
+          </div>
+
+          <!-- Message to Couple -->
+          <div class="flex flex-col gap-2">
+            <label for="message" class="text-xs font-semibold uppercase tracking-wider text-gold">Message to the Couple</label>
+            <textarea id="message" rows="4" class="w-full bg-[var(--bg-primary)] border border-gold/30 rounded-lg py-3 px-4 text-sm focus:border-gold transition-colors duration-300 focus:outline-none resize-none" placeholder="Send your warm wishes..."></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-charcoal font-bold py-4 rounded-lg tracking-widest text-xs uppercase transition duration-300 mt-4 shadow-lg hover:shadow-gold-glow flex items-center justify-center gap-2">
+            <i class="fa-regular fa-paper-plane"></i> Submit Response
+          </button>
+        </form>
+      </div>
+
+      <!-- Local RSVP responses panel for debugging/review -->
+      <div id="rsvp-admin-view" class="mt-16 glass-panel p-6 rounded-2xl hidden">
+        <h3 class="font-serif text-lg text-gold font-bold mb-4 flex items-center justify-between">
+          <span>Submitted Responses (Local Store)</span>
+          <button id="clear-rsvp-db" class="text-xs text-red-500 font-semibold border border-red-500/30 py-1 px-3 rounded hover:bg-red-500 hover:text-white transition duration-300">Clear All</button>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead>
+              <tr class="border-b border-gold/20 text-gold font-bold">
+                <th class="py-2">Name</th>
+                <th class="py-2">Phone</th>
+                <th class="py-2">Guests</th>
+                <th class="py-2">Status</th>
+                <th class="py-2">Wishes</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS RSVP MODAL -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="glass-panel p-8 md:p-12 rounded-2xl max-w-md w-full text-center flex flex-col items-center gap-6 shadow-2xl relative border-gold border">
+      <!-- Ring Icon -->
+      <div class="w-20 h-20 rounded-full border border-gold flex items-center justify-center text-gold text-4xl animate-pulse">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3 class="font-serif text-2xl text-gold font-bold">Thank You!</h3>
+      <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+        Your response has been received. We are overjoyed to celebrate our special day with you!
+      </p>
+      <button id="close-rsvp-modal" class="w-full bg-gold hover:bg-gold-dark text-charcoal font-bold py-3 rounded-lg text-xs uppercase tracking-wider transition-all duration-300">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTACT & FOOTER SECTION -->
+  <section id="contact" class="py-24 px-6 md:px-12 max-w-5xl mx-auto z-10 relative">
+    <div class="text-center mb-16">
+      <span class="font-serif text-gold text-xs md:text-sm tracking-[0.3em] uppercase">Keep in Touch</span>
+      <h2 class="font-serif text-3xl md:text-5xl text-gold mt-2">Contact Details</h2>
+      <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+    </div>
+
+    <!-- Contact Cards Grid -->
+    <div class="grid md:grid-cols-3 gap-6 text-center">
+      <!-- Card 1: Bride's Phone -->
+      <a href="tel:+94719255695" class="glass-panel p-8 rounded-xl flex flex-col items-center gap-4 transition duration-300 hover:scale-105">
+        <div class="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold text-xl">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <h4 class="font-serif text-gold font-bold">Contact Bride</h4>
+        <p class="text-xs text-[var(--text-secondary)]">Call Madushi or coordinators</p>
+        <span class="text-xs font-semibold text-gold mt-2">+94 71 925 5695</span>
+      </a>
+
+      <!-- Card 2: Groom's Phone & WhatsApp -->
+      <div class="glass-panel p-8 rounded-xl flex flex-col items-center justify-center gap-4 transition duration-300">
+        <div class="flex gap-3">
+          <a href="tel:+94764697233" aria-label="Call Rageeth" class="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold text-xl hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+          <a href="https://wa.me/94719255695" target="_blank" aria-label="WhatsApp message" class="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold text-xl hover:scale-110 transition duration-300">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+        <h4 class="font-serif text-gold font-bold">Contact Groom / WhatsApp</h4>
+        <p class="text-xs text-[var(--text-secondary)]">Call Rageeth or Chat on WhatsApp</p>
+        <span class="text-xs font-semibold text-gold mt-1">+94 76 469 7233</span>
+      </div>
+
+      <!-- Card 3: Email Inquiries -->
+      <a href="mailto:hello@madushiandrageeth.com" class="glass-panel p-8 rounded-xl flex flex-col items-center gap-4 transition duration-300 hover:scale-105">
+        <div class="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold text-xl">
+          <i class="fa-regular fa-envelope"></i>
+        </div>
+        <h4 class="font-serif text-gold font-bold">Email Support</h4>
+        <p class="text-xs text-[var(--text-secondary)]">General RSVP and details inquiries</p>
+        <span class="text-xs font-semibold text-gold mt-2">hello@madushiandrageeth.com</span>
+      </a>
+    </div>
+
+    <!-- Final Decorative Divider & Monogram -->
+    <div class="mt-24 flex flex-col items-center gap-4 opacity-75 text-center">
+      <div class="flex items-center gap-3 w-1/3 justify-center">
+        <div class="h-[1px] bg-gold w-full"></div>
+        <span class="font-serif text-gold font-bold text-sm">M&R</span>
+        <div class="h-[1px] bg-gold w-full"></div>
+      </div>
+      <p class="font-serif text-sm tracking-widest text-gold mt-2">MADE WITH LOVE</p>
+      <p class="text-[10px] text-[var(--text-secondary)] tracking-wider mt-4">
+        &copy; 2026 Madushi & Rageeth. All Rights Reserved.
+      </p>
+    </div>
+  </section>
+
+  <!-- WIDGETS: Floating Music Player & Scroll to Top -->
+  <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-40 items-end">
+    <!-- Floating Music Controller -->
+    <div id="music-player-widget" class="glass-panel p-3 rounded-full flex items-center gap-3 shadow-2xl transition-all duration-500 scale-90 hover:scale-100 origin-bottom-right">
+      <!-- Equalizer animation bars -->
+      <div id="audio-eq" class="flex gap-0.5 items-end h-5 w-5 px-1 hidden">
+        <div class="w-[2px] bg-gold h-1 animate-eq-bar-1"></div>
+        <div class="w-[2px] bg-gold h-1 animate-eq-bar-2"></div>
+        <div class="w-[2px] bg-gold h-1 animate-eq-bar-3"></div>
+      </div>
+      
+      <!-- Audio controls -->
+      <div class="flex items-center gap-2">
+        <button id="music-toggle-btn" aria-label="Play music" class="w-8 h-8 rounded-full border border-gold/40 hover:border-gold hover:scale-105 text-gold flex items-center justify-center transition duration-300 focus:outline-none">
+          <i class="fa-solid fa-play ml-0.5"></i>
+        </button>
+        <!-- Volume slider - elegant, hidden by default, visible on hover widget -->
+        <input type="range" id="music-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume" class="w-16 accent-gold hidden md:block opacity-65 hover:opacity-100 cursor-pointer h-1 rounded-lg">
+      </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top" class="w-10 h-10 rounded-full glass-panel border border-gold/40 text-gold flex items-center justify-center shadow-lg hover:border-gold hover:scale-115 transition duration-300 opacity-0 pointer-events-none focus:outline-none">
+      <i class="fa-solid fa-chevron-up text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="assets/music/bg-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Core Javascript Files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/rsvp.js" defer></script>
+  
+  <script>
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((reg) => console.log('Service worker registered.', reg))
+          .catch((err) => console.error('Service worker registration failed.', err));
+      });
+    }
+
+    // Add to Calendar helper function
+    function addToCalendar(eventTitle, startTime, endTime, location) {
+      const title = encodeURIComponent(`Wedding of Madushi & Rageeth: ${eventTitle}`);
+      const details = encodeURIComponent("Together with our families, Madushi & Rageeth invite you to celebrate their wedding.");
+      const loc = encodeURIComponent(location);
+      
+      const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&location=${loc}`;
+      
+      // Open in a new tab
+      window.open(googleUrl, '_blank');
+    }
+  </script>
+</body>
+</html>
